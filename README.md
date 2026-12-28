@@ -147,6 +147,9 @@ Issues and pull requests are welcome; see [CONTRIBUTING.md](https://github.com/k
 
 ## Related
 
+- [Python, TypeScript and PHP side by side](https://github.com/kohasolutions/koha-api-spec/blob/main/COMPARE.md): the same example in each
+- [koha-api-client](https://github.com/kohasolutions/koha-api-client): this SDK for Python, with a command line tool
+- [koha-api-client-js](https://github.com/kohasolutions/koha-api-client-js): this SDK for TypeScript and JavaScript
 - [koha-health-check](https://github.com/kohasolutions/koha-health-check): find out why a Koha server is broken
 - [koha-sql-reports](https://github.com/kohasolutions/koha-sql-reports): SQL reports that work on current Koha
 - Knowledge base: [Koha articles](https://kohasolutions.com/knowledge-base)

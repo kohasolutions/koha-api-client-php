@@ -7,11 +7,11 @@ removed them.
 
 | | |
 |---|---|
-| koha-api-client (PHP) | 1.0.0 |
+| koha-api-client (PHP) | 1.0.1 |
 | Koha | **26.11.00** (koha-testing-docker) |
 | PHP | 8.5.14 |
-| Run at | 2026-12-28T07:08:30Z |
-| Result | **42 passed, 0 failed** |
+| Run at | 2026-12-28T08:39:42Z |
+| Result | **44 passed, 0 failed** |
 
 - sign-in: a good key
 - sign-in: a wrong secret is explained
@@ -23,6 +23,8 @@ removed them.
 - list: % is a plain character
 - list: every one of the 546 patrons, each once
 - list: as many as Koha has
+- list: 250 records, more than one page, each once
+- pages: all 1720 authorities, each once
 - get: a record
 - get: a missing patron
 - find: nothing

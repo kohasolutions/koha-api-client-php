@@ -13,7 +13,7 @@ use KohaSolutions\ApiClient\KohaError;
 const M = 'KAP';
 // Koha's own diary and queue: they grow with every request, whoever sends it.
 const GROWS = ['action_logs', 'background_jobs', 'sessions', 'oauth_access_tokens', 'statistics', 'zebraqueue', 'message_queue'];
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 $staff = getenv('KOHA_STAFF') ?: 'http://localhost:8081';
 $opac = getenv('KOHA_OPAC') ?: 'http://localhost:8080';
 $root = dirname(__DIR__, 2);
@@ -89,6 +89,12 @@ $scenarios = static function (array $state) use ($ask, $check, $refusal, $staff,
     $check('list: every one of the ' . count($ids) . ' patrons, each once', count(array_unique($ids)) === count($ids) && count($ids) > 200);
     $have = (int) $ask('counts')['borrowers'];
     $check('list: as many as Koha has', $have === count($ids), $have);
+    // Two lists whose number Koha does not tell.
+    $ids = array_column(iterator_to_array($koha->biblios->list(limit: 250)), 'biblio_id');
+    $check('list: 250 records, more than one page, each once', count($ids) === 250 && count(array_unique($ids)) === 250, count($ids));
+    $ids = array_column(iterator_to_array($koha->pages('/authorities', ['_order_by' => '+authority_id'])), 'authority_id');
+    $have = (int) $ask('counts')['auth_header'];
+    $check("pages: all $have authorities, each once", $have > 100 && count(array_unique($ids)) === count($ids) && count($ids) === $have, count($ids));
     $check('get: a record', $koha->patrons->get($patrons['reader'])['cardnumber'] === M . 'CARD3');
     $error = $refusal(static fn () => $koha->patrons->get(99999999));
     $check('get: a missing patron', $error->status === 404 && str_contains($error->reason, 'Patron not found'), $error->reason);

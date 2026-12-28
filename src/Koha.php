@@ -207,19 +207,27 @@ final class Koha
         $params += ['_per_page' => self::PAGE_SIZE];
         $size = is_numeric($params['_per_page']) ? (int) $params['_per_page'] : self::PAGE_SIZE;
         $number = 0;
+        $before = null;
         for ($page = 1;; $page++) {
             $response = $this->request('GET', $path, ['_page' => $page] + $params, embed: $embed);
             $rows = $response->json();
             if (!is_array($rows) || !array_is_list($rows)) {
                 throw new KohaError("$path does not give a list.", 'Ask for it with get().');
             }
+            $total = $response->header('X-Total-Count');
+            $told = $total !== null && ctype_digit($total);
+            // Koha does not tell the number of some lists, /biblios among them: those end with a page that is not full.
+            // A list that has no pages gives the same rows again.
+            if (!$told && $rows === $before) {
+                return;
+            }
             foreach ($rows as $row) {
                 yield $number++ => $row;
             }
-            $total = $response->header('X-Total-Count');
-            if ($rows === [] || $total === null || !ctype_digit($total) || $page * $size >= (int) $total) {
+            if ($told ? $rows === [] || $page * $size >= (int) $total : count($rows) !== $size) {
                 return;
             }
+            $before = $rows;
         }
     }
 

@@ -1,10 +1,11 @@
 # koha-api-client for PHP
 
-Call the REST API of a Koha library system from PHP. It signs in for you, reads long lists page by page, knows the fields of every
+An open source SDK for the REST API of the Koha library system. It signs in for you, reads long lists page by page, knows the fields of every
 record, and when Koha refuses a request it says why and what to change.
 
 [![Checks](https://github.com/kohasolutions/koha-api-client-php/actions/workflows/ci.yml/badge.svg)](https://github.com/kohasolutions/koha-api-client-php/actions/workflows/ci.yml)
 [![Packagist](https://img.shields.io/packagist/v/kohasolutions/koha-api-client)](https://packagist.org/packages/kohasolutions/koha-api-client)
+[![Tested on Koha 26.11](https://img.shields.io/badge/tested_on-Koha_26.11-2e7d32)](https://github.com/kohasolutions/koha-api-client-php/blob/main/TESTED.md)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
 ## Who this is for

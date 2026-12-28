@@ -5,7 +5,7 @@
     "type": "library",
     "license": "MIT",
     "homepage": "https://github.com/kohasolutions/koha-api-client-php",
-    "authors": [{ "name": "Babar Junaid" }],
+    "authors": [{ "name": "Koha Solutions" }],
     "require": { "php": ">=8.2", "ext-curl": "*", "ext-json": "*" },
     "require-dev": { "phpstan/phpstan": "^2.1", "phpunit/phpunit": "^11.5" },
     "autoload": { "psr-4": { "KohaSolutions\\ApiClient\\": "src/" } },

@@ -147,6 +147,7 @@ Issues and pull requests are welcome; see [CONTRIBUTING.md](https://github.com/k
 
 ## Related
 
+- [Show Koha data in your own website or app](https://github.com/kohasolutions/koha-api-spec/blob/main/WHAT-YOU-CAN-SHOW.md): what you can show, with ready examples
 - [Python, TypeScript and PHP side by side](https://github.com/kohasolutions/koha-api-spec/blob/main/COMPARE.md): the same example in each
 - [koha-api-client](https://github.com/kohasolutions/koha-api-client): this SDK for Python, with a command line tool
 - [koha-api-client-js](https://github.com/kohasolutions/koha-api-client-js): this SDK for TypeScript and JavaScript

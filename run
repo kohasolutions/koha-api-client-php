@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# PHP tools in containers, so that nothing has to be installed:  ./run test | stan | records | composer ARGS   (PHP=8.5 ./run test)
+#   ./run live    against a real Koha (koha-testing-docker); KOHA_CONTAINER, KOHA_INSTANCE, KOHA_STAFF, KOHA_OPAC choose another
+set -euo pipefail
+cd "$(dirname "$0")"
+php() { docker run --rm --init --network none -u "$(id -u):$(id -g)" -v "$PWD:/app" -w /app "php:${PHP:-8.2}-cli-alpine" php "$@"; }
+case ${1:-} in
+  test) shift; php vendor/bin/phpunit "$@" ;;
+  stan) php -d memory_limit=1G vendor/bin/phpstan analyse --no-progress ;;
+  records) php tools/make-records.php ;;
+  live)
+    koha=${KOHA_CONTAINER:-koha-koha-1} at=/tmp/kap-server.pl pipes=$(mktemp -d)
+    trap 'rm -rf "$pipes"' EXIT
+    mkfifo "$pipes/ask" "$pipes/answer"
+    docker exec -i "$koha" sh -c "rm -f $at; cat > $at" < tests/live/server.pl
+    # setsid: Ctrl-C stops the test, not the process that puts Koha back.
+    setsid docker exec -i "$koha" koha-shell "${KOHA_INSTANCE:-kohadev}" -c "cd /kohadevbox/koha && exec perl -I. -Ilib $at KAP" \
+      < "$pipes/ask" > "$pipes/answer" &
+    # The package as Composer would give it: without tests and tools, installed in an empty project.
+    git ls-files -co --exclude-standard | grep -vE '^(tests|tools|\.github)/' | tar -cf "$pipes/package.tar" -T -
+    docker run --rm --init -i --network host -u "$(id -u):$(id -g)" -e KOHA_STAFF -e KOHA_OPAC -v "$PWD:/app" -v "$pipes:/pipes" -w /app \
+      "php:${PHP:-8.5}-cli-alpine" php tests/live/run.php > "$pipes/ask" < "$pipes/answer"
+    wait
+    ;;
+  composer) shift; docker run --rm -u "$(id -u):$(id -g)" -e COMPOSER_CACHE_DIR=/tmp -v "$PWD:/app" composer:2 "$@" ;;
+  *) sed -n 2,3p "$0"; exit 2 ;;
+esac

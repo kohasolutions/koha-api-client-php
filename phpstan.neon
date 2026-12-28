@@ -1,0 +1,3 @@
+parameters:
+    level: max
+    paths: [src, tests/ClientTest.php, tests/SharedCasesTest.php, tests/FakeKoha.php, examples]

@@ -1,0 +1,13 @@
+{
+    "name": "kohasolutions/koha-api-client",
+    "description": "PHP client for the REST API of the Koha library system: sign-in, paging, clear errors",
+    "keywords": ["koha", "koha-ils", "library", "ils", "rest-api", "api-client", "sdk"],
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://github.com/kohasolutions/koha-api-client-php",
+    "authors": [{ "name": "Babar Junaid" }],
+    "require": { "php": ">=8.2", "ext-curl": "*", "ext-json": "*" },
+    "require-dev": { "phpstan/phpstan": "^2.1", "phpunit/phpunit": "^11.5" },
+    "autoload": { "psr-4": { "KohaSolutions\\ApiClient\\": "src/" } },
+    "autoload-dev": { "psr-4": { "KohaSolutions\\ApiClient\\Tests\\": "tests/" } }
+}

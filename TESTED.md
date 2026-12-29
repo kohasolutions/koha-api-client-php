@@ -7,10 +7,10 @@ removed them.
 
 | | |
 |---|---|
-| koha-api-client (PHP) | 1.0.1 |
+| koha-api-client (PHP) | 1.0.2 |
 | Koha | **26.11.00** (koha-testing-docker) |
 | PHP | 8.5.14 |
-| Run at | 2026-12-28T08:39:42Z |
+| Run at | 2026-12-29T14:21:18Z |
 | Result | **44 passed, 0 failed** |
 
 - sign-in: a good key

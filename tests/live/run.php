@@ -13,7 +13,7 @@ use KohaSolutions\ApiClient\KohaError;
 const M = 'KAP';
 // Koha's own diary and queue: they grow with every request, whoever sends it.
 const GROWS = ['action_logs', 'background_jobs', 'sessions', 'oauth_access_tokens', 'statistics', 'zebraqueue', 'message_queue'];
-const VERSION = '1.0.1';
+const VERSION = '1.0.2';
 $staff = getenv('KOHA_STAFF') ?: 'http://localhost:8081';
 $opac = getenv('KOHA_OPAC') ?: 'http://localhost:8080';
 $root = dirname(__DIR__, 2);

@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.2]
+
+- No change in the code. The commits are now signed, and this version points to them
+
 ## [1.0.1]
 
 - `biblios` lists every record. Koha does not tell how many there are, and the list ended after the first 100. The same

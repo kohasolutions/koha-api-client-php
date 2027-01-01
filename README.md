@@ -15,7 +15,38 @@ installed on the Koha server, and the package itself needs no other package.
 
 **Keep the key out of the web folder and out of Git.** It can read patrons. Give it to PHP as environment variables, as below.
 
-## Quick start
+## Step 1: Install PHP and Composer
+
+Skip this if `php --version` prints 8.2 or higher and `composer --version` works. Only this step differs between Windows
+and Ubuntu.
+
+### On Windows
+
+1. Install PHP: [php.net/downloads](https://www.php.net/downloads.php) has the steps for Windows.
+2. Download and run [Composer-Setup.exe](https://getcomposer.org/Composer-Setup.exe). It finds your PHP.
+3. Open a new PowerShell window and check both. The list must contain `curl`:
+
+   ```powershell
+   composer --version
+   php -m
+   ```
+
+If `curl` is missing, run `php --ini` to see which `php.ini` PHP reads, and remove the `;` in front of `extension=curl`
+in that file.
+
+### On Ubuntu
+
+Use Ubuntu 24.04 or newer: the PHP of 22.04 is too old.
+
+```bash
+sudo apt update
+sudo apt install php-cli php-curl composer unzip
+php --version
+```
+
+## Step 2: Install the client and read some books
+
+First [switch the API on in Koha](#before-you-start-switch-the-api-on-in-koha) and make a key. Then, in the folder of your project:
 
 ```bash
 composer require kohasolutions/koha-api-client
@@ -35,13 +66,35 @@ foreach ($koha->biblios->list(['title' => new Contains('perl')], limit: 3) as $b
 }
 ```
 
+### Run it
+
+Save the code as `books.php`. Give it the address of your staff interface and the key, then run it.
+
+On Windows, in PowerShell:
+
+```powershell
+$env:KOHA_URL = "https://staff.library.example.org"
+$env:KOHA_CLIENT_ID = "your client ID"
+$env:KOHA_CLIENT_SECRET = "your secret"
+php books.php
+```
+
+On Ubuntu or a Mac:
+
+```bash
+export KOHA_URL="https://staff.library.example.org"
+export KOHA_CLIENT_ID="your client ID"
+export KOHA_CLIENT_SECRET="your secret"
+php books.php
+```
+
+It prints:
+
 ```text
 5 Perl best practices / Conway, Damian
 11 CGI programming with Perl / Guelich, Scott.
 13 Programming the Perl DBI / Descartes, Alligator.
 ```
-
-`KOHA_URL` is the address of the staff interface, such as `https://staff.library.example.org`.
 
 ## Before you start: switch the API on in Koha
 
